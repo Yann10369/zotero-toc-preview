@@ -1,5 +1,8 @@
 # 书页 · 目录识别
 
+[![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+[![syt2 插件市场 · 已收录](https://img.shields.io/badge/syt2%20%E6%8F%92%E4%BB%B6%E5%B8%82%E5%9C%BA-%E5%B7%B2%E6%94%B6%E5%BD%95-24805a?style=flat-square)](https://github.com/syt2/zotero-addons)
+
 **把扫描版教材里的印刷目录变成可点击的多级 PDF 书签。**
 
 Windows · Zotero 10.x · Python 3.12 · 简体中文界面 · 免费开源
@@ -43,6 +46,8 @@ Windows · Zotero 10.x · Python 3.12 · 简体中文界面 · 免费开源
    ```
 
 4. 下载[插件安装包 zotero-toc-preview.xpi](https://github.com/Yann10369/zotero-toc-preview/releases/latest/download/zotero-toc-preview.xpi)。在 Zotero 中打开「工具 → 插件 → 齿轮 → 从文件安装插件」，选择下载的 XPI 文件，无需解压。
+
+完成前 3 步后，也可以从 [Zotero 中文社区的「书页」详情页](https://zotero-chinese.com/plugins/Yann10369/zotero-toc-preview) 下载 XPI，或在 [syt2 插件市场](https://github.com/syt2/zotero-addons/blob/main/doc/README-CN.md) 中搜索「书页」直接安装。
 
 已有独立运行环境时，也可在 Zotero 高级配置中添加字符串 `extensions.zotero.tocOCR.pythonw`，值为已安装依赖的 `pythonw.exe` 绝对路径。只使用你信任的解释器。升级旧测试版时请先完成上面的环境配置。
 
