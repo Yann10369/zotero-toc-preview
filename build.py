@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 OUT = ROOT / 'dist'
-FILES = ['manifest.json', 'bootstrap.js', '__main__.py', 'engine.py', 'preview.py', 'ocr.ps1']
+FILES = ['manifest.json', 'bootstrap.js', 'icon.svg', '__main__.py', 'engine.py', 'preview.py', 'ocr.ps1']
 
 def build():
     meta = json.loads((SRC/'manifest.json').read_text('utf8'))

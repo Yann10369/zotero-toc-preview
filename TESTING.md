@@ -1,5 +1,25 @@
 # 测试说明
 
+## 1.2.0
+
+在 Windows x64、Zotero 10.0.11 和 Python 3.12 上使用合成文档验证。36 个 Python 测试和 8 个菜单与阅读器接口测试通过，包含下方的 6 组系统 OCR 样例。本次 72 行的归一化标题、层级、目标页均匹配。新增测试覆盖缺失解释器后的重试、权限不明时只允许另存，以及仅刷新仍在使用对应附件的阅读器。
+
+独立 Zotero 测试配置通过 74 项检查，覆盖空大纲与长大纲、侧栏启闭、纸张内外、双页与分屏、切换标签页和停用清理。该测试拦截启动 Python 的调用，核对参数与并发状态。另在隐藏的 Tk 窗口中从打包后的 XPI 运行预览，在模拟 96 和 168 DPI 下验证实际 OCR、翻页、编辑、撤销、筛选、无效页码及取消保存。未测试所有系统缩放组合。
+
+先运行 [README 中的构建和测试](README.md#开发与测试)。随后在仓库根目录执行以下 PowerShell 命令，按需替换 Zotero 路径。
+
+```powershell
+$python = "$HOME\.zotero-toc\Scripts\python.exe"
+.\tests\run-reader.ps1 -Zotero "$env:ProgramFiles\Zotero\zotero.exe" -Python $python
+foreach ($value in "96","168") {
+    $env:TOC_TEST_DPI = $value
+    & $python -I -B .\tests\preview_check.py
+}
+Remove-Item Env:TOC_TEST_DPI
+```
+
+脚本会输出临时配置和截图目录。测试实例退出后可删除本次生成的临时目录。请勿把测试扩展装入日常使用的资料库。
+
 ## 1.1.0
 
 在 Windows x64 和 Python 3.12 的独立环境中测试。脚本生成样例，不包含用户教材、书签数据或资料库。

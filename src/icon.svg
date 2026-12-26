@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>书页 · 目录识别</title>
+  <style>
+    .frame { stroke: #364152 }
+    .mark { stroke: #e3424e }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #d5dce7 }
+      .mark { stroke: #ff737b }
+    }
+  </style>
+  <path class="frame" d="M10 4H7a4 4 0 0 0-4 4v3m19-7h3a4 4 0 0 1 4 4v3M3 21v3a4 4 0 0 0 4 4h3m19-7v3a4 4 0 0 1-4 4h-3"/>
+  <path class="mark" d="M10 11h12m-8 5h8m-12 5h12"/>
+</svg>

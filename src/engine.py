@@ -117,7 +117,7 @@ def recognize(folder,lang,notify,cancel):
                     proc.kill()
                     if cancel.is_set(): raise CancelledError()
                     raise TimeoutError('识别超时，请缩短页码范围后重试。')
-                notify('正在离线识别  ·  已完成 %d / %d 张' % (len(list(folder.glob('*.png.txt'))),len(list(folder.glob('*.png')))))
+                notify('识别中  %d / %d' % (len(list(folder.glob('*.png.txt'))),len(list(folder.glob('*.png')))))
         if proc.returncode:
             raise RuntimeError('Windows OCR 不可用，请检查语言包和系统权限。\n'+err.decode('utf-8','replace')[:350])
         return stdout.decode('utf-8','replace').strip().splitlines()[-1:]
